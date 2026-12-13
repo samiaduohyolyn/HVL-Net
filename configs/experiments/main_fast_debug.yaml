@@ -1,0 +1,93 @@
+protocol:
+  name: debug
+
+runtime:
+  root_dir: data
+  num_workers: 0
+  progress_interval: 10
+  seed: 17
+
+data:
+  train_years: [2018, 2019, 2020, 2021, 2022, 2023]
+  val_years: [2024]
+  test_years: [2025]
+
+training:
+  batch_size: 1
+  patch_size: 16
+  climate_patch_size: 8
+  epochs: 1
+  steps_per_epoch: 20
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_max_norm: 1.0
+  checkpoint_interval: 10
+  log_interval: 1
+  epoch_val_mode: patch
+  val_max_batches: 4
+  val_max_scan_batches: 40
+  val_min_valid_ratio: 0.5
+
+sampler:
+  use_reliability_aware_sampling: false
+  use_heterogeneous_patch_filter: false
+  use_ecotone_patch_filter: true
+  min_valid_ratio: 0.5
+  patch_filter_max_tries: 20
+
+loss:
+  ecotone_loss_type: reliability_weighted
+  vegetation_gradient_weight: 0.1
+  embedding_gradient_weight: 0.0
+  physics_gradient_weight: 0.1
+  smoothness_weight: 0.03
+  sparsity_weight: 0.0
+  probability_mass_weight: 0.05
+  multiscale_consistency_weight: 0.05
+  weak_consistency_weight: 0.1
+  weak_consistency_month_dropout: 0.15
+  consistency_loss_type: mse
+  physics_broad_gradient_weight: 0.5
+  physics_heterogeneity_weight: 1.0
+  physics_local_kernel_size: 5
+
+metrics:
+  boundary_threshold: 0.3
+  thresholds: null  # defaults to 0.01..0.99 with step 0.01
+  tolerance_radius: 1
+  topk_percent: 10
+  small_component_pixels: 9
+  spatial_connectivity: 8
+
+model_selection:
+  primary_metric: clean_score
+  min_boundary_ratio: 0.03
+  max_boundary_ratio: 0.10
+  max_small_component_ratio: 0.20
+  max_mean_boundary_width: 6.0
+  max_overlap_disagreement: 0.10
+
+logging:
+  use_tensorboard: false
+  tensorboard_dir: ${output_dir}/tensorboard
+  tensorboard_debug_images: false
+  tensorboard_image_interval: 20
+  vis_interval: 20
+  save_debug_images: true
+  debug_image_dir: ${output_dir}/debug_images
+
+model:
+  embed_dim: 48
+  d_model: 32
+  vegetation_depth: 2
+  climate_depth: 1
+  num_heads: 4
+  use_climate: true
+  use_landcover: true
+  fusion_mode: full
+  use_physics_alignment: true
+  use_lagged_physics: true
+  use_hydrothermal_balance_descriptor: true
+  use_water_stress_descriptor: true
+  use_cumulative_water_memory_descriptor: true
+  use_landcover_prior_fusion: true

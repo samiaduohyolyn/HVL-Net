@@ -1,0 +1,26 @@
+city: IM
+train_years: [2018, 2019, 2020, 2021, 2022, 2023]
+test_year: 2025
+seeds: [17, 29, 43]
+source_weights: [0.35, 0.35, 0.30]
+raw_evidence_percentiles: [2, 98]
+output_dir: artifacts/validation/direct_evidence/IM2025
+prior_dir: data/ecotone_prior/IM
+frozen_run_root: artifacts/runs/process/M3
+ecopace_reference_cache: artifacts/runs/comparisons/deep/vistaformer_full/final_test/full_map_static_reference_cache
+ecopace_mirror_cache: artifacts/runs/comparisons/deep/unetmamba_full/final_test/full_map_static_reference_cache
+catcd_cache: artifacts/validation/external_process_structure/M3_seed17_IM2025_CATCD_CLCD/rasters/external_validation_1500m.tif
+clcd_distance_cache: artifacts/validation/external_process_structure/M3_multiseed_IM2025_CLCD_distance_sensitivity/rasters/clcd_built_distance_1500m.tif
+catcd: data/external_validation/CATCD2025/CATCD_2025_IM_500M.tif
+clcd: data/external_validation/CLCD2025/CLCD_2025_IM_500M.tif
+historical_range: data/external_validation/forest-grassland_ecotone/forest-grassland ecotone.shp
+im_boundary: data/boundary/IM_City.geojson
+local_boundary: data/boundary/hulunbeier.geojson
+external:
+  resolution_m: 1500
+  minimum_valid_support: 0.5
+  top_fraction: 0.10
+  block_km: 100
+  replicates: 2000
+  random_seed: 20250908
+  clcd_exclusion_km: 20

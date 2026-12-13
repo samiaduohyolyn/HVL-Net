@@ -1,0 +1,49 @@
+# Overlay for the fixed paper main-table deep baselines.
+# Merge after main_ecotone_refined.yaml. All methods are initialized from
+# scratch and each receives exactly 16 * 500 optimizer updates. On Windows,
+# run unetmamba_full separately in the documented WSL2/Linux environment.
+methods:
+  - unet_full
+  - segformer_b2_full
+  - utae_full
+  - tsvit_full
+  - vistaformer_full
+  - unetformer_full
+  - unetmamba_full
+
+official_pretrained: false
+
+training:
+  epochs: 16
+  steps_per_epoch: 500
+  batch_size: 1
+  patch_size: 64
+  climate_patch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_max_norm: 1.0
+
+# Shared WS-Full output objective. Architecture-specific auxiliary heads may
+# add their documented deep-supervision term, but the main prediction uses
+# exactly the same LC-free objective as M3.
+loss:
+  ecotone_belt_weight: 1.0
+  ecotone_loss_type: reliability_weighted
+  vegetation_gradient_weight: 0.1
+  embedding_gradient_weight: 0.0
+  physics_gradient_weight: 0.1
+  smoothness_weight: 0.03
+  sparsity_weight: 0.0
+  probability_mass_weight: 0.05
+  multiscale_consistency_weight: 0.05
+  multiscale_consistency_scales: [1, 2, 4]
+  weak_consistency_weight: 0.1
+  weak_consistency_month_dropout: 0.15
+  aux_landcover_weight: 0.0
+  weak_landcover_weight: 0.0
+
+evaluation:
+  full_map_eval_patch_size: 64
+  full_map_eval_stride: 32
+  full_map_eval_merge_mode: gaussian
+  merge_sigma_scale: 0.25

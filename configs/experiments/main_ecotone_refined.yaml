@@ -1,0 +1,160 @@
+protocol:
+  name: paper
+
+runtime:
+  root_dir: data
+  num_workers: 0
+  progress_interval: 25
+  seed: 17
+
+supervision:
+  use_ecotone_prior: true
+  ecotone_prior_variant: L4
+
+data:
+  train_years: [2018, 2019, 2020, 2021, 2022, 2023]
+  val_years: [2024]
+  test_years: [2025]
+
+training:
+  batch_size: 1
+  patch_size: 64
+  climate_patch_size: 32
+  epochs: 16
+  steps_per_epoch: 500
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_max_norm: 1.0
+  checkpoint_interval: 100
+  log_interval: 10
+  epoch_val_mode: patch
+  val_max_batches: 50
+  val_max_scan_batches: 500
+  val_min_valid_ratio: 0.5
+
+sampler:
+  # Main policy: 30% reliable core, 30% reliable soft transition,
+  # 25% reliable background, 15% all-domain exploration.
+  use_reliability_aware_sampling: true
+  use_spatially_balanced_sampling: true
+  use_heterogeneous_patch_filter: false
+  use_ecotone_patch_filter: true
+  use_stratified_ecotone_sampler: true
+  ecotone_high_threshold: 0.50  # high-confidence sampler stratum, not the main probability-belt threshold
+  stratified_index_stride: 16
+  stratified_tile_rows: 4
+  stratified_tile_cols: 4
+  stratified_rebuild_index: false
+  min_valid_ratio: 0.5
+  patch_filter_max_tries: 50
+
+loss:
+  ecotone_belt_weight: 1.0
+  ecotone_loss_type: reliability_weighted
+  vegetation_gradient_weight: 0.1
+  embedding_gradient_weight: 0.0
+  physics_gradient_weight: 0.1
+  smoothness_weight: 0.03
+  sparsity_weight: 0.0
+  # Global mass is only a weak collapse guard; it must not force the model to
+  # reproduce the L4 prevalence or reward a spatially uninformative map.
+  probability_mass_weight: 0.05
+  probability_mass_margin: 0.02
+  probability_mass_under_margin: 0.04
+  probability_mass_under_weight: 0.35
+  multiscale_consistency_weight: 0.05
+  multiscale_consistency_scales: [1, 2, 4]
+  weak_consistency_weight: 0.1
+  weak_consistency_month_dropout: 0.15
+  consistency_loss_type: mse
+  physics_broad_gradient_weight: 0.5
+  physics_heterogeneity_weight: 1.0
+  physics_local_kernel_size: 5
+
+robustness:
+  weak_label_shift_pixels: 0
+  weak_label_mask_dropout: 0.0
+  observation_month_dropout: 0.0
+  eval_seed: 2027
+
+metrics:
+  boundary_threshold: 0.3
+  thresholds: null  # diagnostic sweep only; the main probability belt remains fixed at 0.3
+  tolerance_radius: 1
+  topk_percent: 10
+  small_component_pixels: 9
+  spatial_connectivity: 8
+
+model_selection:
+  primary_metric: generalized_ecotone_clean_score
+  rank_weight: 0.35
+  topk_weight: 0.20
+  monotonicity_weight: 0.05
+  contrast_weight: 0.20
+  probability_weight: 0.15
+  # Morphology is a broad collapse/fragmentation sanity term, not an assumed
+  # ecological prevalence target.
+  morphology_weight: 0.05
+  source_min_weight: 0.30
+  probability_skill_weight: 1.0
+  min_boundary_ratio: 0.01
+  max_boundary_ratio: 0.20
+  max_small_component_ratio: 0.50
+  min_mean_component_pixels: 16
+  max_mean_boundary_width: 24.0
+  max_overlap_disagreement: 0.10
+
+evaluation:
+  clean_vegetation_min_original_fraction: 0.50
+  eval_batch_size: 2
+  merge_mode: gaussian
+  merge_sigma_scale: 0.25
+  full_map_eval_interval_epochs: 1
+  full_map_eval_patch_size: 64
+  full_map_eval_stride: 32
+  full_map_eval_merge_mode: gaussian
+  # Model and comparison runs persist continuous probability PNG/NPY/TIF only.
+  # Threshold-derived binary rasters, contours, base maps and overlays are disabled.
+  save_geospatial_outputs: false
+
+logging:
+  use_tensorboard: true
+  tensorboard_dir: ${output_dir}/tensorboard
+  tensorboard_debug_images: true
+  tensorboard_image_interval: 400
+  vis_interval: 400
+  save_debug_images: true
+  debug_image_dir: ${output_dir}/debug_images
+
+model:
+  embed_dim: 48
+  d_model: 32
+  vegetation_depth: 2
+  climate_depth: 1
+  num_heads: 4
+  use_climate: true
+  # Paper-facing main model = M3: vegetation + climate + complete lagged
+  # ecological-process fusion.
+  # fusion. LC is excluded from every paper-facing ablation and only defines
+  # the predeclared non-built analysis-domain mask outside the prediction path.
+  use_landcover: false
+  fusion_mode: full
+  use_physics_alignment: true
+  use_lagged_physics: true
+  use_hydrothermal_balance_descriptor: true
+  use_water_stress_descriptor: true
+  use_cumulative_water_memory_descriptor: true
+  use_landcover_prior_fusion: false
+  process_gate_initial_bias: 0.0
+  # The retired extra residual-adapter stage is disabled in the M3 contract.
+  process_descriptor_anchor_scale: 0.0
+  process_max_residual_ratio: 0.25
+  lag_response_prior_strength: 0.25
+  lag_attention_temperature: 0.75
+  # Dormant compatibility parameters; no registered paper ablation enables LC.
+  landcover_context_kernel_size: 5
+  landcover_max_gate: 0.20
+  landcover_max_residual_ratio: 0.10
+  landcover_uncertainty_floor: 0.0
+  landcover_uncertainty_power: 2.0
+  landcover_detach_dynamic_context: true

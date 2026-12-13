@@ -1,0 +1,23 @@
+# Overlay for the fixed paper main-table machine-learning baselines.
+# RF/XGBoost replay 4000 windows from the same seeded 30/30/25/15 spatial
+# sampler, capped at 75 pixels per window (300000 candidate pixels total).
+# Epoch/optimizer-step budgets do not apply to tree ensembles.
+methods:
+  - random_forest_full
+  - xgboost_full
+
+train_patches: 4000
+pixels_per_patch: 75
+max_train_samples: 300000
+patch_size: 64
+climate_patch_size: 32
+stride: 32
+merge_mode: gaussian
+merge_sigma_scale: 0.25
+
+sampler:
+  use_stratified_ecotone_sampler: true
+  use_reliability_aware_sampling: true
+  use_spatially_balanced_sampling: true
+  use_ecotone_patch_filter: true
+  stratified_index_stride: 16
