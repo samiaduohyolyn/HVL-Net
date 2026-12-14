@@ -9,7 +9,7 @@ HVL-Net (HydroVeg-LagNet) is a weakly supervised method for continuous ecologica
 | Reliability-weighted training (Section III-D) | [Loss](losses/boundary_losses.py), [stratified sampler](utils/stratified_sampler.py), [paper configuration](configs/experiments/main_ecotone_refined.yaml) |
 | Ecological Process-Aligned Comprehensive Evaluation (Section IV-C) | [Full-map evaluator](train_boundary.py), [metric implementations](metrics/), [protocol](experiments/protocol.py) |
 
-The canonical target combines vegetation gradients, hydrothermal gradients, and lagged vegetation–climate coupling. Land cover is used to define the non-built analysis domain and for separate diagnostics. The training target and prediction network use vegetation and climate process evidence, and cropland is eligible within the analysis domain.
+The canonical target combines vegetation gradients, hydrothermal gradients, and lagged vegetation and climate coupling. Land cover is used to define the non-built analysis domain and for separate diagnostics. The training target and prediction network use vegetation and climate process evidence, and cropland is eligible within the analysis domain.
 
 ## Installation
 
@@ -53,7 +53,3 @@ python train_boundary.py --mode final-test --frozen-evaluation artifacts/runs/pr
 ```
 
 The final-test directory contains the continuous GeoTIFF, NumPy array, PNG preview, and `metrics/final_test_result.json`. The score labeled **EcoPACE** in the manuscript is stored as `generalized_ecotone_clean_score`. Annual evaluation references are derived from the evaluation year's vegetation and climate observations. The fixed 0.30 operating point and upper quantiles are used in morphology evaluation. See [Reproduction guide](docs/reproduction.md) for the nine predictive baselines, DEF-Historical, ablations, robustness tests, external validation, and zero-shot transfer to XJ, GX, and QH.
-
-## Citation
-
-Jing Chen, Xusa Guo, Shengyi Yang, Weiping Ding, and Celimuge Wu. “HVL-Net: Weakly Supervised Continuous Ecotone Representation via Lagged Hydrothermal Vegetation Fusion.” [Citation metadata](CITATION.cff).
