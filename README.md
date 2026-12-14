@@ -1,6 +1,6 @@
 # HVL-Net
 
-HVL-Net (HydroVeg-LagNet) is a weakly supervised method for continuous ecological transition mapping from monthly Sentinel-2 vegetation observations and TerraClimate hydrothermal variables. Its output is a `[0, 1]` field of relative ecological transition response intensity.
+HVL-Net (HydroVegLag-Net) is a weakly supervised method for continuous ecological transition mapping from monthly Sentinel-2 vegetation observations and TerraClimate hydrothermal variables. Its output is a `[0, 1]` field of relative ecological transition response intensity.
 
 | Manuscript component | Implementation |
 | --- | --- |
