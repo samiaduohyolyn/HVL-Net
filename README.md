@@ -9,7 +9,7 @@ HVL-Net (HydroVeg-LagNet) is a weakly supervised method for continuous ecologica
 | Reliability-weighted training (Section III-D) | [Loss](losses/boundary_losses.py), [stratified sampler](utils/stratified_sampler.py), [paper configuration](configs/experiments/main_ecotone_refined.yaml) |
 | Ecological Process-Aligned Comprehensive Evaluation (Section IV-C) | [Full-map evaluator](train_boundary.py), [metric implementations](metrics/), [protocol](experiments/protocol.py) |
 
-The canonical L4 target combines vegetation gradients, hydrothermal gradients, and lagged vegetation–climate coupling. Land cover is used to define the non-built analysis domain and for separate diagnostics. The training target and prediction network use vegetation and climate process evidence, and cropland is eligible within the analysis domain.
+The canonical target combines vegetation gradients, hydrothermal gradients, and lagged vegetation–climate coupling. Land cover is used to define the non-built analysis domain and for separate diagnostics. The training target and prediction network use vegetation and climate process evidence, and cropland is eligible within the analysis domain.
 
 ## Installation
 
