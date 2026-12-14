@@ -4,7 +4,7 @@ HVL-Net (HydroVeg-LagNet) is a weakly supervised method for continuous ecologica
 
 | Manuscript component | Implementation |
 | --- | --- |
-| Continuous weak supervision from multisource ecological evidence (Section III-B) | [L4 prior](utils/ecotone_prior.py) |
+| Continuous weak supervision from multisource ecological evidence (Section III-B) | [prior](utils/ecotone_prior.py) |
 | HVL-Net and Lagged Hydrothermal Process-Guided Fusion (Section III-C) | [Model](models/ecotone_pipeline.py), [LHPGF](models/fusion/physics_guided_alignment.py) |
 | Reliability-weighted training (Section III-D) | [Loss](losses/boundary_losses.py), [stratified sampler](utils/stratified_sampler.py), [paper configuration](configs/experiments/main_ecotone_refined.yaml) |
 | Ecological Process-Aligned Comprehensive Evaluation (Section IV-C) | [Full-map evaluator](train_boundary.py), [metric implementations](metrics/), [protocol](experiments/protocol.py) |
